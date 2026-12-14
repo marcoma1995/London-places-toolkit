@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "placesmith"
+version = "0.1.0"
+description = "Verify and enrich local place lists with the Google Places API (New): fuzzy matching, opening hours, and distances."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Marco Ma", email = "marcomachoho@gmail.com" }]
+keywords = ["google-places", "fuzzy-matching", "geocoding", "data-quality", "directory"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+    "requests>=2.31",
+    "rapidfuzz>=3.0",
+]
+
+[project.optional-dependencies]
+dotenv = ["python-dotenv>=1.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+placesmith = "placesmith.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/marcoma1995/london-places-toolkit"
+Repository = "https://github.com/marcoma1995/london-places-toolkit"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/placesmith"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
