@@ -4,6 +4,8 @@ Verify and enrich a local list of places — restaurants, shops, venues —
 against the Google Places API (New), and turn it into a clean, checked
 directory you can trust.
 
+📦 [PyPI](https://pypi.org/project/placesmith/) · MIT · Python 3.10+ · 23 tests, no network required
+
 Local lists rot quickly. Names get typed from memory, places close,
 addresses drift, and opening hours change. placesmith takes a CSV of
 names you already have, searches Google Places for each one, fuzzy-matches
